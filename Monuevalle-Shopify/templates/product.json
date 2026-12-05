@@ -1,0 +1,12 @@
+{
+  "layout": "mova",
+  "order": [
+    "monuevalleproduct"
+  ],
+  "sections": {
+    "monuevalleproduct": {
+      "settings": {},
+      "type": "mova-contour"
+    }
+  }
+}

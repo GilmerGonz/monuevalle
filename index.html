@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es-VE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Dropshipping Venezuela · Demostración interactiva</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="assets/three.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand"><span class="brand-icon" data-icon="box"></span>Dropshipping <span>Venezuela</span></div>
+      <span class="demo"><i></i> Demostración interactiva</span>
+    </div>
+  </header>
+  <main>
+    <header class="intro">
+      <div class="eyebrow"><span></span> FLUJO OPERATIVO</div>
+      <h1>Del anuncio a la entrega</h1>
+      <p>Desde que el cliente ve la publicidad hasta que tiene el producto en sus manos.</p>
+    </header>
+
+    <section class="player" id="player" aria-label="Animación del recorrido">
+      <section class="entry" aria-labelledby="entry-title">
+        <div>
+          <h2 id="entry-title">¿Cómo inicia la compra?</h2>
+          <p id="entry-status" aria-live="polite">Pulsa Reproducir para empezar desde el anuncio o elige otra entrada.</p>
+        </div>
+        <div class="entry-actions">
+          <button type="button" data-origin="ad">Comprar por WhatsApp desde el anuncio</button>
+          <button type="button" data-origin="cart">Continuar desde el carrito</button>
+          <button type="button" data-origin="direct">Abrir WhatsApp directo</button>
+        </div>
+      </section>
+      <div class="toolbar">
+        <div class="player-controls">
+          <button type="button" id="play" class="play"><span id="play-icon"></span><span id="play-label">Reproducir</span></button>
+          <button type="button" id="prev" class="icon-btn" aria-label="Etapa anterior" title="Etapa anterior" data-icon="left"></button>
+          <button type="button" id="next" class="icon-btn" aria-label="Etapa siguiente" title="Etapa siguiente" data-icon="right"></button>
+          <button type="button" id="reset" class="icon-btn reset" aria-label="Reiniciar recorrido" title="Reiniciar recorrido" data-icon="reset"></button>
+        </div>
+        <div class="time-controls">
+          <span id="time" class="time">00:00 / 00:00</span>
+          <select id="speed" aria-label="Velocidad de reproducción">
+            <option value=".5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option>
+          </select>
+        </div>
+        <input id="seek" type="range" min="0" max="1" value="0" step=".01" aria-label="Posición del recorrido">
+      </div>
+      <div class="roadmap">
+        <div class="section-heading">
+          <h2>Diagrama de flujo del pedido</h2>
+          <div class="diagram-controls">
+            <span id="counter"></span>
+            <button type="button" class="fullscreen-btn" id="fullscreen" aria-pressed="false">
+              <span data-icon="expand"></span><span id="fullscreen-label">Pantalla completa</span>
+            </button>
+          </div>
+        </div>
+        <div class="diagram">
+          <div role="region" aria-label="Diagrama completo del cliente y el backend">
+            <div id="diagram-map" class="diagram-map">
+              <svg id="diagram-wires" aria-hidden="true"></svg>
+              <div id="diagram-particles" aria-hidden="true"></div>
+              <nav id="steps" aria-label="Etapas del recorrido"></nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section class="linear" aria-labelledby="linear-title">
+        <h2 id="linear-title">Diagrama lineal del pedido</h2>
+        <ol id="linear-steps"></ol>
+      </section>
+      <div class="workspace">
+        <aside class="context">
+          <span id="stage-icon" class="stage-icon"></span>
+          <div id="phase" class="eyebrow"></div>
+          <h2 id="stage-title" aria-live="polite"></h2>
+          <p id="description"></p>
+          <div class="context-bottom">
+            <span class="tiny-label">SISTEMAS INVOLUCRADOS</span>
+            <div id="systems" class="tags"></div>
+            <p id="stage-note" class="stage-note" hidden></p>
+          </div>
+        </aside>
+        <div class="flow" id="flow">
+          <section class="lane">
+            <h3><span data-icon="user"></span> Experiencia del cliente</h3>
+            <div id="customer" class="lane-cards"></div>
+          </section>
+          <section class="lane">
+            <h3><span data-icon="layers"></span> Automatización interna</h3>
+            <div id="automation" class="lane-cards"></div>
+          </section>
+          <svg id="wires" aria-hidden="true"></svg>
+        </div>
+      </div>
+      <footer class="legend">
+        <span><i class="legend-line"></i> Flujo ilustrado</span>
+        <span><i class="legend-line target"></i> Integración por confirmar</span>
+        <span><i class="legend-dot wait"></i> En espera</span>
+        <span><i class="legend-dot ok"></i> Confirmado en la simulación</span>
+      </footer>
+    </section>
+    <details class="reference">
+      <summary>Sistemas y alcance de la demostración</summary>
+      <dl>
+        <dt>Meta Ads</dt><dd>Difunde el anuncio en Facebook e Instagram.</dd>
+        <dt>WhatsApp Business</dt><dd>Canal de conversación y notificaciones del comprador.</dd>
+        <dt>Agente IA</dt><dd>Responde preguntas y recopila los datos de envío.</dd>
+        <dt>n8n</dt><dd>Coordina los eventos entre servicios y concilia el abono con el pedido.</dd>
+        <dt>Banco / Ubii</dt><dd>Recepción y confirmación de pagos. El canal autorizado depende del proveedor y se debe verificar.</dd>
+        <dt>Shopify</dt><dd>Catálogo, pedidos y control administrativo.</dd>
+        <dt>Dropi</dt><dd>Proveedor y preparación logística. Las operaciones disponibles dependen de la integración que se configure y pruebe.</dd>
+        <dt>MRW / TEALCA / ZOOM</dt><dd>Transporte y entrega. En el ejemplo se utiliza MRW.</dd>
+      </dl>
+      <p>Los datos son ficticios. Las líneas discontinuas identifican conexiones objetivo pendientes de configurar y probar. Antes del despacho se exige un abono acreditado y conciliado. La referencia bancaria y el identificador del pedido permiten detectar repeticiones.</p>
+    </details>
+  </main>
+</body>
+</html>

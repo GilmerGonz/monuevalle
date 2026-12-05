@@ -1,0 +1,109 @@
+{% liquid
+  assign featured = product | default: section.settings.featured_product
+  assign variant = featured.selected_or_first_available_variant
+  assign title = section.settings.product_name
+  assign whatsapp = section.settings.whatsapp | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')'
+  assign message = 'Hola, me interesa el masajeador ' | append: title | url_encode
+  assign form_id = 'MonuevalleProductForm-' | append: section.id
+%}
+<div class="mova-page">
+  <section class="mova-hero" aria-labelledby="mova-title">
+    <fieldset class="mova-gallery">
+      <legend class="mova-sr">Vistas del masajeador</legend>
+      {% assign views = 'front,angle,back' | split: ',' %}
+      {% assign labels = 'Vista frontal,Vista en ángulo,Vista posterior' | split: ',' %}
+      {% assign widths = '506,484,460' | split: ',' %}
+      {% assign heights = '600,573,595' | split: ',' %}
+      {% for view in views %}
+        <input class="mova-sr" type="radio" name="mova-gallery-{{ section.id }}" id="mova-{{ view }}-{{ section.id }}" value="{{ view }}" {% if forloop.first %}checked{% endif %}>
+      {% endfor %}
+      <div class="mova-stage">
+        {% for view in views %}
+          {% assign image = 'mova-' | append: view | append: '.png' %}
+          <img class="mova-image mova-image--{{ view }}" src="{{ image | asset_url }}" alt="{{ labels[forloop.index0] }} del masajeador facial" width="{{ widths[forloop.index0] }}" height="{{ heights[forloop.index0] }}" {% if forloop.first %}fetchpriority="high"{% endif %}>
+        {% endfor %}
+      </div>
+      <div class="mova-thumbs">
+        {% for view in views %}
+          {% assign image = 'mova-' | append: view | append: '.png' %}
+          <label for="mova-{{ view }}-{{ section.id }}" data-view="{{ view }}">
+            <img src="{{ image | asset_url }}" alt="" width="58" height="58">
+            <span class="mova-sr">{{ labels[forloop.index0] }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <div class="mova-offer">
+      <p class="mova-kicker">MASAJEADOR FACIAL PORTÁTIL</p>
+      <h1 id="mova-title">{{ title | escape }}</h1>
+      <p class="mova-lead">Un masaje para rostro y cuello que cabe en tu rutina diaria. Su cabezal curvo sigue el contorno del rostro y su formato compacto te permite llevarlo contigo.</p>
+      <ul class="mova-specs" aria-label="Características">
+        <li>Cabezal curvo de 160°</li>
+        <li>Tres modos</li>
+        <li>Formato portátil</li>
+      </ul>
+      <div class="mova-buy" id="comprar">
+        {% if featured != blank %}
+          <p class="mova-price">{{ variant.price | money_with_currency }}</p>
+          {% form 'product', featured, id: form_id, class: 'mova-form' %}
+            {% if featured.has_only_default_variant or featured.variants.size == 1 %}
+              <input type="hidden" name="id" value="{{ variant.id }}">
+            {% else %}
+              <label for="{{ form_id }}-variant">Variante</label>
+              <select id="{{ form_id }}-variant" name="id">
+                {% for option in featured.variants %}
+                  <option value="{{ option.id }}"{% if option.id == variant.id %} selected{% endif %}{% unless option.available %} disabled{% endunless %}>{{ option.title | escape }} · {{ option.price | money_with_currency }}</option>
+                {% endfor %}
+              </select>
+            {% endif %}
+            <button type="submit" class="mova-button"{% unless featured.available %} disabled{% endunless %}>
+              {% if featured.available %}Agregar al carrito{% else %}Agotado{% endif %}
+            </button>
+          {% endform %}
+        {% elsif section.settings.reference_price != blank %}
+          <p class="mova-price">{{ section.settings.reference_price | escape }}</p>
+          <p class="mova-caption">Precio de referencia</p>
+          {% if request.design_mode %}<p>Selecciona el producto de Shopify en esta sección para activar el carrito.</p>{% endif %}
+        {% endif %}
+
+        {% if whatsapp != blank %}
+          <a class="mova-button mova-button--secondary" href="https://wa.me/{{ whatsapp | escape }}?text={{ message }}">Consultar por WhatsApp</a>
+        {% endif %}
+        {% if featured == blank and whatsapp == blank %}<a class="mova-button" href="#detalles">Ver detalles</a>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="mova-details" id="detalles" aria-labelledby="mova-details-title">
+    <p class="mova-kicker">ROSTRO Y CUELLO</p>
+    <h2 id="mova-details-title">Tres modos para tu rutina</h2>
+    <div class="mova-modes">
+      <article><h3>Limpieza</h3><p>Un modo para acompañar el paso de limpieza facial según las indicaciones del equipo.</p></article>
+      <article><h3>Masaje</h3><p>El cabezal curvo facilita el deslizamiento por el contorno del rostro y el cuello.</p></article>
+      <article><h3>Calor</h3><p>Una opción de masaje con sensación tibia. Sigue los tiempos de uso del manual.</p></article>
+    </div>
+  </section>
+
+  <section class="mova-faq" id="preguntas" aria-labelledby="mova-faq-title">
+    <h2 id="mova-faq-title">Preguntas frecuentes</h2>
+    <details><summary>¿Cómo se usa?</summary><p>Lee el manual antes del primer uso. Selecciona un modo y desliza el cabezal suavemente por la zona indicada, sin presionar.</p></details>
+    <details><summary>¿Puedo usarlo con mi sérum?</summary><p>Usa únicamente los productos compatibles indicados en el manual del dispositivo.</p></details>
+    <details><summary>¿Cómo sé el costo y la fecha de entrega?</summary><p>La cobertura, el costo y el plazo se confirman según el destino al hacer el pedido.</p></details>
+    {% if shop.refund_policy.body != blank %}
+      <details><summary>¿Dónde consulto la garantía y las devoluciones?</summary><p>Revisa las <a href="{{ shop.refund_policy.url }}">condiciones de cambios y devoluciones de Monuevalle</a>.</p></details>
+    {% endif %}
+  </section>
+</div>
+{% schema %}
+{
+  "name": "Masajeador Monuevalle",
+  "settings": [
+    { "type": "text", "id": "product_name", "label": "Nombre en la página", "default": "Monuevalle Contour" },
+    { "type": "product", "id": "featured_product", "label": "Producto de Shopify para la portada" },
+    { "type": "text", "id": "reference_price", "label": "Precio de referencia sin producto", "default": "Bs. 27.295" },
+    { "type": "text", "id": "whatsapp", "label": "WhatsApp comercial de Monuevalle", "info": "Código de país y número. Ejemplo de formato 58 seguido de 10 dígitos." }
+  ],
+  "presets": [{ "name": "Masajeador Monuevalle" }]
+}
+{% endschema %}

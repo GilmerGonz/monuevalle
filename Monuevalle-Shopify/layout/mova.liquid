@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es-VE">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title | default: 'Monuevalle Contour' | escape }} · Monuevalle</title>
+    <meta name="description" content="{{ page_description | default: 'Monuevalle Contour, masajeador portátil para rostro y cuello.' | strip_html | escape }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {{ 'mova.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body>
+    <a class="mova-skip" href="#MainContent">Saltar al contenido</a>
+    <header class="mova-nav">
+      <a class="mova-wordmark" href="{{ routes.root_url }}" aria-label="Monuevalle, inicio">monuevalle<span>.</span></a>
+      <nav aria-label="Navegación principal">
+        <a href="#detalles">Detalles</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="{{ routes.cart_url }}">Carrito{% if cart.item_count > 0 %} ({{ cart.item_count }}){% endif %}</a>
+      </nav>
+    </header>
+    <main id="MainContent">{{ content_for_layout }}</main>
+    <footer class="mova-footer">
+      <a class="mova-wordmark" href="{{ routes.root_url }}">monuevalle<span>.</span></a>
+      <small>© {{ 'now' | date: '%Y' }} Monuevalle</small>
+      {% if shop.refund_policy.body != blank %}<a href="{{ shop.refund_policy.url }}">Cambios y devoluciones</a>{% endif %}
+    </footer>
+  </body>
+</html>
